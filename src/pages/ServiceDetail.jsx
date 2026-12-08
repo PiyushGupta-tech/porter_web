@@ -66,20 +66,6 @@ export default function ServiceDetail() {
           </Reveal>
         </div>
       </section>
-
-      <section className="section">
-        <Reveal variant="up">
-          <div className="container panel quote-banner">
-            <div className="quote-banner-copy">
-              <h2>Book {service.title.toLowerCase()}</h2>
-              <p>Tell us your cities and preferred date. We’ll confirm crew size and transit cover.</p>
-            </div>
-            <a href={quoteDeskHref(service.id)} className="btn btn-primary">
-              Open quote desk
-            </a>
-          </div>
-        </Reveal>
-      </section>
     </>
   );
 }

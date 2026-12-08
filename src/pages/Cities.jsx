@@ -44,7 +44,7 @@ export default function Cities() {
                   coverage.
                 </p>
               </div>
-              <div style={{ display: 'grid', placeItems: 'center', padding: '1.5rem' }}>
+              <div className="quote-banner-action">
                 <a href={quoteDeskHref()} className="btn btn-primary">
                   Check coverage & quote
                 </a>
