@@ -23,11 +23,7 @@ function useCountUp(target, active, duration = 1200) {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (!active) return undefined;
-    if (prefersReducedMotion()) {
-      setValue(target);
-      return undefined;
-    }
+    if (!active || prefersReducedMotion()) return undefined;
 
     let frame = 0;
     const start = performance.now();
@@ -43,6 +39,8 @@ function useCountUp(target, active, duration = 1200) {
     return () => cancelAnimationFrame(frame);
   }, [active, duration, target]);
 
+  if (!active) return 0;
+  if (prefersReducedMotion()) return target;
   return value;
 }
 

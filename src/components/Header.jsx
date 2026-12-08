@@ -109,11 +109,6 @@ export default function Header() {
                 India <span className="masthead-caret" aria-hidden="true" />
               </span>
             </div>
-
-            <div className="masthead-badge" aria-label="Certified operations">
-              <strong>GPTW</strong>
-              <span>Great Place To Work Certified</span>
-            </div>
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ServiceIcon, IconPhone } from './Icons';
 
@@ -43,9 +43,10 @@ const blank = {
   agree: true,
 };
 
-export default function QuoteDesk() {
+export default function QuoteDesk({ initialService } = {}) {
   const [searchParams] = useSearchParams();
-  const [lane, setLane] = useState(lanes[0].id);
+  const bootLane = resolveLane(initialService || searchParams.get('service')) || lanes[0].id;
+  const [lane, setLane] = useState(bootLane);
   const [form, setForm] = useState(blank);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
@@ -53,14 +54,6 @@ export default function QuoteDesk() {
   const [captcha, setCaptcha] = useState(() => makeCaptcha());
 
   const active = useMemo(() => lanes.find((item) => item.id === lane) || lanes[0], [lane]);
-
-  useEffect(() => {
-    const next = resolveLane(searchParams.get('service'));
-    if (next) {
-      setLane(next);
-      setSubmitted(false);
-    }
-  }, [searchParams]);
 
   function update(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }));

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import HomeHero from '../components/HomeHero';
 import QuoteDesk from '../components/QuoteDesk';
 import Reveal from '../components/Reveal';
@@ -10,11 +10,14 @@ import { assurances } from '../data/services';
 import { quoteDeskHref } from '../lib/quoteDesk';
 
 export default function Home() {
+  const [searchParams] = useSearchParams();
+  const quoteService = searchParams.get('service') || 'default';
+
   return (
     <>
       <HomeHero />
 
-      <QuoteDesk />
+      <QuoteDesk key={quoteService} initialService={searchParams.get('service')} />
 
       <TrustSignals />
 
