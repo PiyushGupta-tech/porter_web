@@ -1,9 +1,10 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 import AnimatedHero from '../components/AnimatedHero';
 import QuoteForm from '../components/QuoteForm';
 import Reveal from '../components/Reveal';
 import { ServiceIcon } from '../components/Icons';
 import { services } from '../data/services';
+import { quoteDeskHref } from '../lib/quoteDesk';
 
 export default function ServiceDetail() {
   const { serviceId } = useParams();
@@ -58,9 +59,9 @@ export default function ServiceDetail() {
                 </div>
               </div>
               <div style={{ marginTop: '1.4rem' }}>
-                <Link to="/quote" className="btn btn-primary">
+                <a href={quoteDeskHref(service.id)} className="btn btn-primary">
                   Get a quote for this service
-                </Link>
+                </a>
               </div>
             </div>
           </Reveal>

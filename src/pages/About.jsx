@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom';
 import AnimatedHero from '../components/AnimatedHero';
 import Reveal from '../components/Reveal';
 import { advantages } from '../data/testimonials';
 import { stats } from '../data/services';
+import { quoteDeskHref } from '../lib/quoteDesk';
 
 const values = [
   {
@@ -53,9 +53,9 @@ export default function About() {
                 Corporate accounts get weekend windows and desk-mapping. Families get patient unpacking support and a
                 claims desk that answers the same day.
               </p>
-              <Link to="/quote" className="btn btn-primary">
+              <a href={quoteDeskHref()} className="btn btn-primary">
                 Plan your move
-              </Link>
+              </a>
             </div>
           </Reveal>
         </div>

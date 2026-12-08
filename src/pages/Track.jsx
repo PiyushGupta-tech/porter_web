@@ -55,7 +55,7 @@ export default function Track() {
     <>
       <AnimatedHero
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Track' }]}
-        title="Track your consignment"
+        title={<span className="display-grade display-grade-red">Track your consignment</span>}
         description={
           <>
             Enter the consignment ID from your booking SMS. Try demo IDs <strong>MV24001842</strong> or{' '}

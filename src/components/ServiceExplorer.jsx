@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
 import { ServiceIcon } from './Icons';
 import { servicesByCategory } from '../data/services';
+import { quoteDeskHref } from '../lib/quoteDesk';
 
 const tabs = [
   {
@@ -27,6 +28,7 @@ export default function ServiceExplorer() {
   const list = useMemo(() => servicesByCategory(tab), [tab]);
   const active = list.find((item) => item.id === activeId) || list[0];
   const activeIndex = Math.max(0, list.findIndex((item) => item.id === active?.id));
+  const progress = list.length ? ((activeIndex + 1) / list.length) * 100 : 0;
 
   function switchTab(nextTab) {
     if (nextTab === tab) return;
@@ -47,7 +49,7 @@ export default function ServiceExplorer() {
       <div className="explorer-glow" aria-hidden="true" />
       <div className="container">
         <Reveal className="explorer-intro">
-          <div className="eyebrow" style={{ color: 'var(--accent)', justifyContent: 'center' }}>
+          <div className="eyebrow" style={{ color: 'var(--brand-red)', justifyContent: 'center' }}>
             Service studio
           </div>
           <h2>
@@ -81,17 +83,24 @@ export default function ServiceExplorer() {
                   {String(activeIndex + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}
                 </strong>
               </div>
-<div className="explorer-grid" role="group" aria-label="Services">
-              {list.map((service, index) => {
-                const selected = service.id === active?.id;
-                return (
-                  <button
-                    key={service.id}
-                    type="button"
-                    className={`explorer-tile ${selected ? 'is-active' : ''}`}
-                    onClick={() => selectService(service.id)}
-                    aria-pressed={selected}
-                  >
+
+              <div className="explorer-progress" aria-hidden="true">
+                <span style={{ width: `${progress}%` }} />
+              </div>
+
+              <div className="explorer-grid" role="group" aria-label="Services">
+                {list.map((service, index) => {
+                  const selected = service.id === active?.id;
+                  return (
+                    <button
+                      key={service.id}
+                      type="button"
+                      className={`explorer-tile ${selected ? 'is-active' : ''}`}
+                      style={{ '--i': index }}
+                      onClick={() => selectService(service.id)}
+                      aria-pressed={selected}
+                    >
+                      <span className="explorer-tile-glow" aria-hidden="true" />
                       <span className="explorer-tile-top">
                         <span className="explorer-tile-icon">
                           <ServiceIcon name={service.icon} />
@@ -99,7 +108,17 @@ export default function ServiceExplorer() {
                         <span className="explorer-tile-index">{String(index + 1).padStart(2, '0')}</span>
                       </span>
                       <span className="explorer-tile-label">{service.title}</span>
-                      <span className="explorer-tile-hint">{selected ? 'Active' : 'Select'}</span>
+                      <span className="explorer-tile-short">{service.short}</span>
+                      <span className="explorer-tile-hint">
+                        {selected ? (
+                          <>
+                            <span className="explorer-tile-live" aria-hidden="true" />
+                            Active
+                          </>
+                        ) : (
+                          'Select'
+                        )}
+                      </span>
                     </button>
                   );
                 })}
@@ -129,9 +148,9 @@ export default function ServiceExplorer() {
                       <Link to={`/services/${active.id}`} className="btn btn-light">
                         View more
                       </Link>
-                      <Link to="/quote" className="btn btn-primary">
+                      <a href={quoteDeskHref(active.id)} className="btn btn-primary">
                         Get quote
-                      </Link>
+                      </a>
                     </div>
                   </div>
                 </article>

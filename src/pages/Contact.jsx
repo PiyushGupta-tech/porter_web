@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import AnimatedHero from '../components/AnimatedHero';
 import Reveal from '../components/Reveal';
 import { faqs } from '../data/testimonials';
+import { quoteDeskHref } from '../lib/quoteDesk';
 
 const initial = { name: '', email: '', phone: '', message: '' };
 
@@ -164,7 +164,7 @@ export default function Contact() {
               <span>Still deciding?</span>
               <a href="tel:18002248800">Call 1800-224-8800</a>
               <span className="faq-footnote-sep">or</span>
-              <Link to="/quote">Get a free quote</Link>
+              <a href={quoteDeskHref()}>Get a free quote</a>
             </div>
           </div>
         </div>

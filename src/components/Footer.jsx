@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
 import Reveal from './Reveal';
-import { IconTruck } from './Icons';
+import { quoteDeskHref } from '../lib/quoteDesk';
 
 export default function Footer() {
   return (
@@ -14,9 +14,9 @@ export default function Footer() {
               <p>Share your route. We return a clear quote and a dedicated move coordinator.</p>
             </div>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <Link to="/quote" className="btn btn-light">
+              <a href={quoteDeskHref()} className="btn btn-light">
                 Get free quote
-              </Link>
+              </a>
               <a href="tel:18002248800" className="btn btn-ghost" style={{ borderColor: 'rgba(255,255,255,0.35)', color: '#fff' }}>
                 Call 1800-224-8800
               </a>
@@ -29,10 +29,7 @@ export default function Footer() {
         <div className="container footer-grid">
           <Reveal variant="up">
             <div className="brand">
-              <span className="brand-mark">
-                <IconTruck />
-              </span>
-              <BrandLogo className="brand-wordmark-light" />
+              <BrandLogo className="brand-logo-footer" alt="Movers" />
             </div>
             <p>
               Home, office, vehicle, and overseas relocation with GPS tracking, trained crews, and same-day claims support.
@@ -52,7 +49,7 @@ export default function Footer() {
           <Reveal delay={120} variant="up">
             <h3>Help</h3>
             <div className="footer-links">
-              <Link to="/quote">Get a quote</Link>
+              <a href={quoteDeskHref()}>Get a quote</a>
               <Link to="/contact">Contact</Link>
               <Link to="/contact#faq">FAQs</Link>
               <a href="mailto:hello@movers.example">hello@movers.example</a>

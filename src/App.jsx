@@ -15,19 +15,39 @@ import Cities from './pages/Cities';
 import NotFound from './pages/NotFound';
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, search } = useLocation();
 
   useEffect(() => {
     if (hash) {
       const id = hash.replace('#', '');
-      const el = document.getElementById(id);
-      if (el) {
+      let tries = 0;
+      let frame = 0;
+      let timer = 0;
+
+      const scrollToHash = () => {
+        const el = document.getElementById(id);
+        if (!el) return false;
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
+        return true;
+      };
+
+      const attempt = () => {
+        if (scrollToHash() || tries >= 20) return;
+        tries += 1;
+        timer = window.setTimeout(() => {
+          frame = window.requestAnimationFrame(attempt);
+        }, 50);
+      };
+
+      attempt();
+      return () => {
+        window.clearTimeout(timer);
+        window.cancelAnimationFrame(frame);
+      };
     }
     window.scrollTo(0, 0);
-  }, [pathname, hash]);
+    return undefined;
+  }, [pathname, hash, search]);
 
   return null;
 }
@@ -59,11 +79,12 @@ function AppLayout() {
   );
 }
 
-const routerBasename = (import.meta.env.BASE_URL || '/').replace(/\/$/, '') || '/';
+const rawBase = import.meta.env.BASE_URL || '/';
+const routerBasename = rawBase === '/' ? undefined : rawBase.replace(/\/$/, '');
 
 export default function App() {
   return (
-    <BrowserRouter basename={routerBasename === '/' ? undefined : routerBasename}>
+    <BrowserRouter basename={routerBasename}>
       <AppLayout />
     </BrowserRouter>
   );

@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom';
 import AnimatedHero from '../components/AnimatedHero';
 import Reveal from '../components/Reveal';
 import { cities } from '../data/testimonials';
+import { quoteDeskHref } from '../lib/quoteDesk';
 
 export default function Cities() {
   return (
@@ -45,9 +45,9 @@ export default function Cities() {
                 </p>
               </div>
               <div style={{ display: 'grid', placeItems: 'center', padding: '1.5rem' }}>
-                <Link to="/quote" className="btn btn-primary">
+                <a href={quoteDeskHref()} className="btn btn-primary">
                   Check coverage & quote
-                </Link>
+                </a>
               </div>
             </div>
           </Reveal>

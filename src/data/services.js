@@ -158,21 +158,29 @@ export const processSteps = [
   {
     step: '01',
     title: 'Survey & Quote',
+    short: 'Scope locked',
+    cue: 'Avg reply · 30 min',
     text: 'Share origin, destination, and inventory. Get a transparent estimate within minutes.',
   },
   {
     step: '02',
     title: 'Pack & Load',
+    short: 'Room-wise pack',
+    cue: 'Labelled inventory',
     text: 'Trained crews pack room-by-room with numbered labels and condition notes.',
   },
   {
     step: '03',
     title: 'Transit Track',
+    short: 'Live GPS',
+    cue: 'Checkpoint SMS',
     text: 'Follow your consignment on GPS with proactive delay alerts and ETA updates.',
   },
   {
     step: '04',
     title: 'Deliver & Settle',
+    short: 'Door placed',
+    cue: 'Same-day claims',
     text: 'Unload, place, and unpack. Claims desk opens the same day if anything is amiss.',
   },
 ];
@@ -182,6 +190,22 @@ export const stats = [
   { value: '420+', label: 'Cities covered' },
   { value: '95k', label: 'Moves completed' },
   { value: '1,200+', label: 'GPS fleet units' },
+];
+
+export const trustSignals = [
+  { value: '18+', label: 'Years of Trust', icon: 'shield' },
+  { value: '420+', label: 'Service Locations', icon: 'pin' },
+  { value: '90+', label: 'Worldwide Coverage', icon: 'globe' },
+  { value: '140+', label: 'Branches PAN India', icon: 'city' },
+  { value: '1.6L+', label: 'Moves Annually', icon: 'route' },
+  { value: '5,000+', label: 'Trained Manpower', icon: 'crew' },
+  { value: '3,000+', label: 'Trucking Cubes', icon: 'cube' },
+  { value: '1,800+', label: 'GPS Enabled Vehicles', icon: 'truck' },
+  { value: 'Live', label: 'Innovative Technology', icon: 'tech' },
+  { value: '60L', label: 'sq. ft. Warehousing', icon: 'warehouse' },
+  { value: 'Online', label: 'Consignment Tracking', icon: 'track' },
+  { value: 'Free', label: 'Pre-Move Survey', icon: 'survey' },
+  { value: '30k+', label: 'Home Storage Lockers', icon: 'locker' },
 ];
 
 export const assurances = [

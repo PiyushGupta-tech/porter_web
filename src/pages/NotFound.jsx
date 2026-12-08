@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import AnimatedHero from '../components/AnimatedHero';
+import { quoteDeskHref } from '../lib/quoteDesk';
 
 export default function NotFound() {
   return (
@@ -12,9 +13,9 @@ export default function NotFound() {
         <Link to="/" className="btn btn-primary">
           Go home
         </Link>
-        <Link to="/quote" className="btn btn-ghost">
+        <a href={quoteDeskHref()} className="btn btn-ghost">
           Get quote
-        </Link>
+        </a>
       </div>
     </AnimatedHero>
   );

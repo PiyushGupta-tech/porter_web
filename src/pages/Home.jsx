@@ -1,86 +1,99 @@
 import { Link } from 'react-router-dom';
-import QuoteForm from '../components/QuoteForm';
+import HomeHero from '../components/HomeHero';
+import QuoteDesk from '../components/QuoteDesk';
 import Reveal from '../components/Reveal';
+import ProcessPlaybook from '../components/ProcessPlaybook';
 import ServiceExplorer from '../components/ServiceExplorer';
-import { ServiceIcon } from '../components/Icons';
+import TrustSignals from '../components/TrustSignals';
 import { advantages, cities, faqs, testimonials } from '../data/testimonials';
-import { assurances, processSteps, services, stats } from '../data/services';
-
-const featured = services.slice(0, 4);
+import { assurances } from '../data/services';
+import { quoteDeskHref } from '../lib/quoteDesk';
 
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <div className="hero-media" aria-hidden="true">
-          <img
-            src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=1800&q=80"
-            alt=""
-          />
-        </div>
-        <div className="container hero-content">
-          <div className="eyebrow hero-eyebrow">Packers & relocation · India</div>
-          <h1 className="hero-title">
-            Moves that arrive <em>intact</em>
-          </h1>
-          <p className="hero-lead">
-            <strong>Movers</strong> plans, packs, and delivers household and corporate consignments with{' '}
-            <em>live tracking</em> and <em>insured transit</em>—without the mystery fees.
-          </p>
-          <div className="hero-actions">
-            <Link to="/quote" className="btn btn-primary">
-              Get free quote
-            </Link>
-            <Link to="/services" className="btn btn-light">
-              Explore services
-            </Link>
-          </div>
-          <div className="hero-trust">
-            <span>
-              <strong>420+</strong> cities
-            </span>
-            <span>
-              <strong>95k</strong> completed moves
-            </span>
-            <span>
-              <strong>1,200+</strong> GPS vehicles
-            </span>
+      <HomeHero />
+
+      <QuoteDesk />
+
+      <TrustSignals />
+
+      <section className="section solution-section">
+        <div className="container">
+          <Reveal className="solution-intro">
+            <div className="eyebrow" style={{ color: 'var(--brand-red)' }}>
+              Assured moving
+            </div>
+            <h2>
+              A moving solution that <em>assures</em>
+            </h2>
+          </Reveal>
+
+          <div className="solution-grid">
+            <Reveal variant="left">
+              <article className="solution-card">
+                <img
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80"
+                  alt="Crew carefully packing household items"
+                  loading="lazy"
+                />
+                <div className="solution-caption">
+                  <strong>Convenience</strong>
+                  <span>One coordinator, clear scope, and door-to-door timing that fits your day.</span>
+                </div>
+              </article>
+            </Reveal>
+            <Reveal delay={90} variant="right">
+              <article className="solution-card">
+                <img
+                  src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80"
+                  alt="Secured cargo bay prepared for transit"
+                  loading="lazy"
+                />
+                <div className="solution-caption">
+                  <strong>Safety &amp; Security</strong>
+                  <span>Lashing, sealed loads, GPS checkpoints, and same-day claims support.</span>
+                </div>
+              </article>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <div className="container service-strip">
-        <div className="panel service-strip-grid">
-          {featured.map((service, index) => (
-            <Reveal key={service.id} delay={index * 70} variant="scale">
-              <Link to={`/services/${service.id}`} className="service-chip">
-                <span className="service-chip-icon">
-                  <ServiceIcon name={service.icon} />
-                </span>
-                <span>
-                  <strong>{service.title}</strong>
-                  <span>Learn more</span>
-                </span>
-              </Link>
-            </Reveal>
-          ))}
+      <section className="section spotlight-section">
+        <div className="container">
+          <Reveal>
+            <article className="spotlight-banner">
+              <img
+                src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=1600&q=80"
+                alt="Movers crew packing a household move"
+                loading="lazy"
+              />
+              <div className="spotlight-card">
+                <div className="eyebrow" style={{ color: '#ffd0d0' }}>
+                  Household lane
+                </div>
+                <h2>Household Shifting</h2>
+                <p>
+                  End-to-end home relocation with room-wise packing, insured transit, and live tracking—so move-in day feels
+                  planned, not chaotic.
+                </p>
+                <ul className="spotlight-checks">
+                  <li>On-time delivery windows</li>
+                  <li>Dedicated move coordinator</li>
+                  <li>Pan-India corridor coverage</li>
+                  <li>Insured transit protection</li>
+                </ul>
+                <Link to="/services/home-relocation" className="btn spotlight-btn">
+                  View more
+                </Link>
+              </div>
+            </article>
+          </Reveal>
         </div>
-      </div>
+      </section>
 
       <ServiceExplorer />
-
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container stats-row">
-          {stats.map((stat, index) => (
-            <Reveal key={stat.label} delay={index * 80} variant="up">
-              <div className="stat-card">
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
 
       <section className="section assurance-section">
         <div className="container">
@@ -161,83 +174,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section process-section">
-        <div className="process-glow" aria-hidden="true" />
-        <div className="container">
-          <Reveal className="process-intro">
-            <div className="eyebrow" style={{ color: 'var(--accent)' }}>
-              Move playbook
-            </div>
-            <div className="process-intro-row">
-              <h2>
-                How a Movers move <em>works</em>
-              </h2>
-              <p>Four steps from first call to final placement—no black boxes in between.</p>
-            </div>
-          </Reveal>
-
-          <div className="process-shell">
-            <div className="process-rail" aria-hidden="true" />
-            <div className="process-grid">
-              {processSteps.map((step, index) => (
-                <Reveal key={step.step} delay={index * 90} variant="up">
-                  <article className="process-card">
-                    <div className="process-card-top">
-                      <span className="process-dot" aria-hidden="true" />
-                      <span className="step">{step.step}</span>
-                    </div>
-                    <h3>{step.title}</h3>
-                    <p>{step.text}</p>
-                    {index < processSteps.length - 1 && (
-                      <span className="process-next" aria-hidden="true">
-                        Next
-                      </span>
-                    )}
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section estimate-section">
-        <div className="estimate-glow" aria-hidden="true" />
-        <div className="container">
-          <Reveal>
-            <div className="estimate-shell quote-banner">
-              <div className="quote-banner-copy">
-                <div className="eyebrow" style={{ color: 'var(--accent)' }}>
-                  Instant estimate
-                </div>
-                <h2>
-                  Tell us the route. We handle the <em>rest</em>.
-                </h2>
-                <p>
-                  Share origin, destination, and a rough inventory. A coordinator confirms inclusions and locks a
-                  slot—usually within half an hour on business days.
-                </p>
-                <ul className="estimate-points">
-                  <li>Fixed-scope reply</li>
-                  <li>No mystery fees</li>
-                  <li>Live tracking ID</li>
-                </ul>
-                <a href="tel:18002248800" className="estimate-call">
-                  <span className="estimate-call-pulse" aria-hidden="true" />
-                  Or call 1800-224-8800
-                </a>
-              </div>
-              <div className="estimate-form-wrap">
-                <div className="estimate-form-label">
-                  <span>Quote desk</span>
-                  <strong>Avg reply · 30 min</strong>
-                </div>
-                <QuoteForm compact />
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <ProcessPlaybook />
 
       <section className="section voices-section">
         <div className="voices-glow" aria-hidden="true" />
@@ -373,7 +310,7 @@ export default function Home() {
               <span>Still deciding?</span>
               <a href="tel:18002248800">Call 1800-224-8800</a>
               <span className="faq-footnote-sep">or</span>
-              <Link to="/quote">Get a free quote</Link>
+              <a href={quoteDeskHref()}>Get a free quote</a>
             </div>
           </div>
         </div>
